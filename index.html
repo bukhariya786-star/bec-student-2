@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BUKHARIYA EDUCATIONAL CENTRE – Student Report</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+:root{
+  --blue:#1e40af;
+  --green:#15803d;
+  --orange:#c2410c;
+  --purple:#6d28d9;
+  --gray:#374151;
+}
+
+body{
+  font-family:"Segoe UI",Arial,sans-serif;
+  background:#eef2f7;
+  margin:0;
+  padding:20px;
+}
+
+.container{max-width:900px;margin:auto}
+.card{
+  background:#fff;
+  border-radius:18px;
+  box-shadow:0 10px 28px rgba(0,0,0,.1);
+  padding:32px;
+}
+
+h1{
+  text-align:center;
+  color:var(--blue);
+  margin:0;
+  font-size:32px;
+}
+h2{
+  text-align:center;
+  color:#0f766e;
+  margin:6px 0 10px;
+  font-size:18px;
+}
+
+.date{
+  text-align:center;
+  font-size:14px;
+  color:#444;
+  margin-bottom:20px;
+}
+
+/* SEARCH */
+.search{
+  display:flex;
+  gap:10px;
+  margin-bottom:20px;
+}
+.search input{
+  flex:1;
+  padding:14px;
+  font-size:16px;
+  border-radius:12px;
+  border:1px solid #ccc;
+}
+.search button{
+  padding:14px 26px;
+  border-radius:12px;
+  border:none;
+  background:var(--blue);
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+.search button:hover{background:#1e3a8a}
+
+.error{
+  text-align:center;
+  color:#dc2626;
+  font-weight:700;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:14px;
+  margin-top:20px;
+}
+.box{
+  padding:16px;
+  border-radius:14px;
+  color:#fff;
+}
+.blue{background:var(--blue)}
+.green{background:var(--green)}
+.orange{background:var(--orange)}
+.purple{background:var(--purple)}
+.gray{background:var(--gray)}
+
+.label{font-size:13px;opacity:.9}
+.value{font-size:18px;font-weight:700;margin-top:6px}
+
+/* ACTION BUTTONS */
+.actions{
+  display:flex;
+  gap:12px;
+  margin-top:25px;
+}
+.actions button{
+  flex:1;
+  padding:14px;
+  border-radius:12px;
+  border:none;
+  font-size:15px;
+  cursor:pointer;
+}
+.print{background:#0f766e;color:#fff}
+.pdf{background:#6d28d9;color:#fff}
+
+/* SIGNATURES */
+.signatures{
+  display:flex;
+  gap:20px;
+  margin-top:40px;
+}
+.sign{
+  flex:1;
+  border:2px dashed #999;
+  border-radius:14px;
+  padding:20px;
+  min-height:120px;
+}
+.sign b{display:block;margin-bottom:6px}
+
+/* FOOTER */
+.footer{
+  margin-top:30px;
+  font-size:13px;
+  line-height:1.7;
+}
+
+@media print{
+  body{background:#fff}
+  .search,.actions{display:none}
+  .card{box-shadow:none}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<div class="card">
+
+<h1>BUKHARIYA EDUCATIONAL CENTRE</h1>
+<h2>Student Performance, Attendance & Discipline Tracker</h2>
+
+<div class="date">
+Date: <span id="engDate"></span> |
+Hijri: <span id="hijriDate"></span>
+</div>
+
+<div class="search">
+  <input id="admission" placeholder="Enter Registration / Admission ID">
+  <button onclick="search()">Search</button>
+</div>
+
+<div id="error" class="error"></div>
+<div id="result"></div>
+
+<div class="actions" id="actions" style="display:none">
+  <button class="print" onclick="window.print()">🖨️ Print</button>
+  <button class="pdf" onclick="downloadPDF()">📄 Download PDF</button>
+</div>
+
+<div class="signatures" id="signs" style="display:none">
+  <div class="sign">
+    <b>Parent / Guardian</b>
+    Name & Signature
+  </div>
+  <div class="sign">
+    <b>Principal</b>
+    Signature & Seal
+  </div>
+</div>
+
+<div class="footer" id="footer" style="display:none">
+<b>This is a computer-generated report.</b><br>
+Parents are requested to verify this report carefully and communicate with teachers to seek necessary guidance for the student’s progress.
+<br><br>
+<b>ഇത് ഒരു കമ്പ്യൂട്ടർ ജനറേറ്റഡ് റിപ്പോർട്ടാണ്.</b><br>
+രക്ഷിതാക്കൾ ഈ റിപ്പോർട്ട് ശ്രദ്ധാപൂർവ്വം പരിശോധിക്കുകയും,
+അധ്യാപകരുമായി ആശയവിനിമയം നടത്തി വിദ്യാർത്ഥിയുടെ പുരോഗതിക്ക്
+ആവശ്യമായ നിർദ്ദേശങ്ങൾ ചോദിച്ചറിയുകയും ചെയ്യണം.
+</div>
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script>
+const TSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRS0rtQ6QZb88rLYbBZftXtXieRPLNl7EEu_Eybr-30dmrhvedcNVAIEBFbzcm9DvXo4QZytZGzRzLX/pub?gid=346857694&single=true&output=tsv";
+let rows=[];
+
+fetch(TSV_URL).then(r=>r.text()).then(t=>{
+ rows=t.trim().split("\n").map(r=>r.split("\t"));
+});
+
+function search(){
+ const id=document.getElementById("admission").value.trim();
+ const row=rows.find(r=>r[0]===id);
+ document.getElementById("error").textContent="";
+ if(!row){document.getElementById("error").textContent="Admission ID not found";return;}
+
+ document.getElementById("result").innerHTML=`
+ <div class="grid">
+  <div class="box blue"><div class="label">Student Name</div><div class="value">${row[1]}</div></div>
+  <div class="box gray"><div class="label">Class / Ustad</div><div class="value">${row[2]}</div></div>
+  <div class="box purple"><div class="label">Month</div><div class="value">${row[3]}</div></div>
+  <div class="box orange"><div class="label">Total Leaves</div><div class="value">${row[4]}</div></div>
+  <div class="box green"><div class="label">Remaining Leaves</div><div class="value">${row[5]}</div></div>
+  <div class="box blue"><div class="label">Lessons Memorized</div><div class="value">${row[6]}</div></div>
+  <div class="box green"><div class="label">Pages Studied</div><div class="value">${row[7]}</div></div>
+  <div class="box orange"><div class="label">Revisions</div><div class="value">${row[8]}</div></div>
+  <div class="box green"><div class="label">Behaviour</div><div class="value">${row[9]}</div></div>
+  <div class="box blue"><div class="label">Discipline</div><div class="value">${row[10]}</div></div>
+  <div class="box purple"><div class="label">Activities</div><div class="value">${row[11]}</div></div>
+  <div class="box gray"><div class="label">Remarks</div><div class="value">${row[12]}</div></div>
+ </div>`;
+ document.getElementById("actions").style.display="flex";
+ document.getElementById("signs").style.display="flex";
+ document.getElementById("footer").style.display="block";
+}
+
+function downloadPDF(){
+ html2pdf().from(document.querySelector(".card")).set({
+  margin:10,
+  filename:"Student_Report.pdf",
+  jsPDF:{format:"a4",unit:"mm"}
+ }).save();
+}
+
+document.getElementById("engDate").textContent=
+new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"long",year:"numeric"});
+document.getElementById("hijriDate").textContent=
+new Intl.DateTimeFormat("en-TN-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(new Date());
+</script>
+</body>
+</html>
